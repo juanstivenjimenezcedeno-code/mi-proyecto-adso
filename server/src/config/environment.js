@@ -9,9 +9,13 @@ if (missingVars.length > 0) {
   console.warn(`⚠️ [ADSO ADVERTENCIA] Faltan variables en .env: ${missingVars.join(', ')}`);
 }
 
+const nodeEnv = process.env.NODE_ENV || 'development';
+
 export const config = {
   port: parseInt(process.env.PORT || '3000', 10),
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
+  isProduction: nodeEnv === 'production',
+  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   postgres: {
     host: process.env.PG_HOST || 'localhost',
     port: parseInt(process.env.PG_PORT || '5432', 10),
