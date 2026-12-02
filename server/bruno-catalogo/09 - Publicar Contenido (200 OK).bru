@@ -1,0 +1,29 @@
+meta {
+  name: 09 - Publicar Contenido (200 OK)
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/dev/content/{{contentId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "active": true
+  }
+}
+
+tests {
+  test("Publicar contenido (200 OK)", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.active).to.equal(true);
+  });
+}
