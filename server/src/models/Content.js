@@ -1,3 +1,4 @@
+// server/src/models/Content.js
 import mongoose from 'mongoose';
 import { config } from '../config/environment.js';
 
